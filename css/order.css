@@ -1,0 +1,223 @@
+body {
+  margin: 0;
+  background: #f5f3eb;
+  color: #2b2f28;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+  padding-bottom: 60px;
+  font-family: "Be Vietnam Pro", "Noto Sans", "Inter", Arial, sans-serif;
+  font-weight: 400;
+}
+/* Thanh tìm kiếm + lọc */
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0 30px;
+  gap: 15px;
+}
+
+.search-bar input,
+.search-bar select {
+  border: 2px solid #3e773e;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-bar input:focus,
+.search-bar select:focus {
+  border-color: #2f4f2f;
+  box-shadow: 0 0 4px rgba(47, 79, 47, 0.4);
+}
+
+.search-bar button {
+  background-color: #3e773e;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.search-bar button:hover {
+  background-color: #2d5d2d;
+}
+
+/* Header styles đã được di chuyển vào style.css để thống nhất */
+/* Góc phải (Admin info) */
+.admin-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 1rem;
+  color: #333;
+}
+.logout-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f3f3 100%);
+  color: #3e773e;
+  border: 1px solid rgba(62,119,62,0.15);
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+}
+
+.logout-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(46, 64, 42, 0.08);
+}
+/* ======= CÁC CỘT TRẠNG THÁI ======= */
+.column {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  height: 78vh;
+  overflow-y: auto;
+  border-top: 5px solid #3e773e;
+}
+
+.status-header {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #2f4f2f;
+  margin-bottom: 15px;
+  letter-spacing: 0.5px;
+}
+
+/* Make status headers more distinct */
+.status-header {
+  background: linear-gradient(90deg, rgba(62,119,62,0.06), rgba(62,119,62,0.02));
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(62,119,62,0.06);
+}
+
+/* ======= THẺ ĐƠN HÀNG ======= */
+.order-card {
+  border-left: 6px solid #ffb84d;
+  margin-bottom: 14px;
+  padding: 14px 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg,#fffdf6 0%, #fff9f0 100%);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: 0 4px 10px rgba(24,24,24,0.04);
+}
+
+.order-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(22,36,17,0.07);
+}
+
+/* entry/leave animations for smoother transitions */
+.order-card {
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .28s ease, box-shadow .2s ease;
+}
+
+.order-card.enter {
+  opacity: 0;
+  transform: translateY(-8px) scale(.995);
+}
+
+.order-card.enter.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.order-card.leaving {
+  opacity: 1;
+}
+
+.order-card.leaving.hide {
+  opacity: 0;
+  transform: translateY(8px) scale(.995);
+}
+
+/* Drag & drop visuals */
+.order-card.dragging { opacity: 0.5; transform: scale(.98); }
+.order-card.hide-during-drag { visibility: hidden; }
+.orders-list.dragover { outline: 2px dashed rgba(62,119,62,0.28); border-radius: 8px; padding: 6px; background: rgba(62,119,62,0.02); }
+
+.order-card h6 {
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: #2f4f2f;
+}
+
+.order-card small {
+  color: gray;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.order-card p {
+  margin: 6px 0;
+  font-size: 0.95rem;
+}
+
+.order-card button {
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+/* Small action button styles inside cards */
+.order-card .btn-sm {
+  padding: 6px 10px;
+  font-weight: 700;
+}
+
+/* Các trạng thái đặc biệt */
+.order-card.border-primary {
+  border-left: 6px solid #2d7bf4;
+  background: #f0f6ff;
+}
+
+.order-card.border-success {
+  border-left: 6px solid #4caf50;
+  background: #e8f5e9;
+}
+
+/* ======= SCROLLBAR NHẸ NHÀNG ======= */
+.column::-webkit-scrollbar {
+  width: 8px;
+}
+
+.column::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.column::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+  .column { height: auto; max-height: 60vh; }
+  .search-bar { gap: 8px; }
+  .logout-btn, .search-bar button, .btn.btn-success { margin-top: 6px; }
+  .col-md-3.text-end { text-align: right !important; }
+}
+
+@media (max-width: 576px) {
+  .col-md-6, .col-md-3 { flex: 0 0 100%; max-width: 100%; }
+  .col-md-3.text-end { text-align: left !important; }
+  .search-bar { flex-direction: column; }
+  .column { height: auto; max-height: 55vh; }
+  .order-card { padding: 12px; }
+}
+
+/* Modal tweaks */
+.modal-content .form-label { font-weight: 600; color: #2f4f2f; }
+.modal-content .form-control { border-radius: 8px; }
+.modal-header { background: linear-gradient(90deg, rgba(62,119,62,0.03), rgba(62,119,62,0.01)); }
+.modal-footer .btn { min-width: 96px; }
